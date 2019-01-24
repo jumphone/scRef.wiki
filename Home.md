@@ -8,10 +8,10 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
 
 # Table of content
 
-* [Citation](https://github.com/jumphone/scRef/wiki/Intro#citation)
-* [Download](https://github.com/jumphone/scRef/wiki/Intro#citation#download)
-* [Requirement](https://github.com/jumphone/scRef/wiki/Intro#citationrequirement)
-* [Input format](https://github.com/jumphone/scRef/wiki/Intro#citation#input-format)
+* [Citation](#citation)
+* [Download](#download)
+* [Requirement](#requirement)
+* [Input format](#input-format)
 * [Usage](#Usage)
     * [1. Single-round classification](#1-single-round-classification)
     * [2. scRef-two-round classification (RBC)](#2-SCREF-two-round-classification-RBC)
