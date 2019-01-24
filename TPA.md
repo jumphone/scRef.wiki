@@ -16,7 +16,8 @@ Cell types of the input data should be covered by the reference data (the origin
 ## Code:
 
     library(Seurat)
-    load('pbmc.RData') # To get pbmc data, see https://satijalab.org/seurat/pbmc3k_tutorial.html
+    load('pbmc.RData') 
+    # To get pbmc data, see https://satijalab.org/seurat/pbmc3k_tutorial.html
     source('scRef.R')
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
