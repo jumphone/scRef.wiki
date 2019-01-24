@@ -1,3 +1,5 @@
+# TSNE Plot Alignment (TPA)
+
 Visualize scRNA-seq data of different batches in a single dimension reduction (e.g. tSNE) plot .
 
 Users can use this function to align cells to any given dimension reduction plot (e.g. tSNE plot, PCA plot, and UMAP plot, etc.)
