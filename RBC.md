@@ -11,7 +11,7 @@ Please install "pcaPP" package to run fast kendall:
     install.packages"pcaPP"
 
 
-# Single-round classification
+# 1. Single-round classification
 
 ### Code:
 
