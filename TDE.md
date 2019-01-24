@@ -6,7 +6,7 @@ Note: the input should have at least three cell types
 
 ### Demo data (GSE75330_Oligodendrocyte): 
 
-<img src="https://github.com/jumphone/scRef/blob/master/source//Usage6_original.png?raw=true" width="420">
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage6_original.png?raw=true" width="420">
 
 ### Our result (GSE75330_Oligodendrocyte): 
 
@@ -16,15 +16,12 @@ Note: the input should have at least three cell types
 
 Distance Calculation:
 
-<a href='https://github.com/jumphone/scRef'>
-<img src="/source/Usage6_distance.png" width="240">
-</a>
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage6_distance.png?raw=true" width="240">
 
 Result:
 
-<a href='https://github.com/jumphone/scRef'>
-<img src="/source/Usage6_MST.png" width="420">
-</a>
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage6_MST.png?raw=true" width="420">
+
 
 ### Code:
      
