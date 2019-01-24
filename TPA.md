@@ -4,25 +4,25 @@ Users can use this function to align cells to any given dimension reduction plot
 
 Cell types of the input data should be covered by the reference data (the original data of the dimension reduction plot).
 
-### Workflow: 
+## Workflow: 
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage5.png?raw=true" width="420">
 
-### Result:
+## Result:
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage5_TsneProjection.png?raw=true" width="420">
 
 
-### Code:
+## Code:
 
     library(Seurat)
     load('pbmc.RData')
     source('scRef.R')
 
-## Step 1. Get the tSNE plot vector of high-quality single-cell data
+### Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@dr$tsne@cell.embeddings
 
-## Step 2. Get the expression matrix of high-quality single-cell data
+### Step 2. Get the expression matrix of high-quality single-cell data
     COL=c()
     i=1
     while(i <=length(pbmc@ident)){
@@ -32,25 +32,25 @@ Cell types of the input data should be covered by the reference data (the origin
         }
     exp_ref_mat=as.matrix(pbmc@raw.data)[,COL]
 
-## Step 3. Get the cell labels of high-quality single-cell data
+### Step 3. Get the cell labels of high-quality single-cell data
     ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
  
-## Step 4. Generate the local reference of high-quality single-cell data
+### Step 4. Generate the local reference of high-quality single-cell data
     LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )   
    
-## Step 5. Generate the expression matrix of simulated low-quality single-cell data
+### Step 5. Generate the expression matrix of simulated low-quality single-cell data
     exp_sc_mat=exp_ref_mat[,which(ref_tag[,2]=='5')]        
       
-## Step 6. Get the cell labels of simulated low-quality single-cell data
+### Step 6. Get the cell labels of simulated low-quality single-cell data
     sc_tag=SCREF(exp_sc_mat, LocalRef)$tag2
     
-## Step 7. Conduct tSNE aligment
+### Step 7. Conduct tSNE aligment
 
     out =.vec_projection(exp_sc_mat, sc_tag, exp_ref_mat, ref_tag, ref_vec, 
             method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
             random_seed=123, CPU=4, print_step=10)
     
-## Step 8. Plot the result
+### Step 8. Plot the result
 
     XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
     YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
