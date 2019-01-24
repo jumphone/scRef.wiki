@@ -50,7 +50,7 @@ Result:
     result$ggplot
     dev.off()
     
-### Step 3. Generate MST:
+### Step 3. Generate Minimum Spanning Tree (MST):
     #install.packages('igraph')
     library(igraph)
     
