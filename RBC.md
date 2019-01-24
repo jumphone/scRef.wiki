@@ -93,13 +93,13 @@ Source: https://satijalab.org/seurat/pbmc3k_tutorial.html
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_Original.png?raw=true" width="520">
 
 
-### scRef labels (Reference: HumanTissue_Bulk_GtexV7, [Download](/Reference/HumanTissue_Bulk_GtexV7/)) 
+### scRef labels (Reference: HumanTissue_Bulk_GtexV7, [Download](https://github.com/jumphone/scRef/tree/master/Reference)) 
 
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_scRef.png?raw=true" width="570">
 
 
-### scRef labels (Reference: HumanBrainDev_Bulk_AllenBrain, [Download](/Reference/HumanBrainDev_Bulk_AllenBrain/)) 
+### scRef labels (Reference: HumanBrainDev_Bulk_AllenBrain, [Download](https://github.com/jumphone/scRef/tree/master/Reference)) 
 
 Please note that this brain reference may not be suitable for PBMC. 
 
