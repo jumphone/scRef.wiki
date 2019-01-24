@@ -89,9 +89,9 @@ Please install "pcaPP" package to run fast kendall:
 
 Source: https://satijalab.org/seurat/pbmc3k_tutorial.html
 
-<a href=''>
-<img src="https://github.com/jumphone/scRef/tree/master/source/Usage4_Original.png" width="520">
-</a>
+
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_scRef.png?raw=true" width="520">
+
 
 ### scRef labels (Reference: HumanTissue_Bulk_GtexV7, [Download](/Reference/HumanTissue_Bulk_GtexV7/)) 
 
