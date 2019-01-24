@@ -12,7 +12,7 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
 * [Download](#download)
 * [Requirement](#requirement)
 * [Input format](#input-format)
-* [Usage]
+* Usage
     * [RBC: single-round classification](#1-single-round-classification)
     * [RBC: two-round classification](#2-SCREF-two-round-classification-RBC)
     * [RBC: scRef & Seurat](#4-scRef--Seurat)
