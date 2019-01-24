@@ -14,11 +14,11 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
 * [Input format](#input-format)
 * [Usage](#Usage)
     * [RBC.1 Single-round classification](#1-single-round-classification)
-    * [RBC.2 scRef-two-round classification (RBC)](#2-SCREF-two-round-classification-RBC)
-    * [RBC.3 Compare the results of clustering method and scRef (RBC)](#3-Compare-the-results-of-clustering-method-and-scRef)
+    * [RBC.2 scRef-two-round classification](#2-SCREF-two-round-classification-RBC)
+    * [RBC.3 Compare the results of scRef and unsupervised clustering method](#3-Compare-the-results-of-clustering-method-and-scRef)
     * [RBC.4 scRef & Seurat (RBC)](#4-scRef--Seurat)
-    * [TPA.1 scRef-tSNE plot alignment (TPA)](#5-scRef-tSNE-plot-alignment-TPA)
-    * [TDE.1 scRef-trajectory detection (TDE)](#6-scRef-trajectory-detection-TDE)
+    * [TPA.1 tSNE plot alignment (TPA)](#5-scRef-tSNE-plot-alignment-TPA)
+    * [TDE.1 trajectory detection (TDE)](#6-scRef-trajectory-detection-TDE)
 * [License](#license)
 
 
