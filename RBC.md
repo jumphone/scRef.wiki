@@ -6,7 +6,7 @@ For reference expression matrix, we recommend using TPM, FPKM, RPKM, RPK, or UMI
 
 For single-cell expression matrix, we recommend using UMI matrix.
 
-Please install "pcaPP" package:
+Please install "pcaPP" package to run fast kendall:
 
     install.packages"pcaPP"
 
