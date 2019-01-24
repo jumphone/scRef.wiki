@@ -12,7 +12,7 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
 * [Download](#download)
 * [Requirement](#requirement)
 * [Input format](#input-format)
-* Usage
+* [Usage](#usage)
     * [RBC: single-round classification](#1-single-round-classification)
     * [RBC: two-round classification](#2-SCREF-two-round-classification-RBC)
     * [RBC: scRef & Seurat](#4-scRef--Seurat)
@@ -50,6 +50,9 @@ Single-cell and reference expression matrix must be tab-delimited with header an
 For reference expression matrix, we recommend using TPM, FPKM, RPKM, RPK, or UMI matrix. 
 
 For single-cell expression matrix, we recommend using UMI matrix.
+
+# Usage
+
 
   
 # License
