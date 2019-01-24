@@ -4,15 +4,21 @@ Detect trajectory based on the result of scRef.
 
 Note: the input should have at least three cell types
 
-### Demo data (GSE75330_Oligodendrocyte): 
+Please install "MASS", "ggplot2", and "igraph":
+
+    install.packages('MASS')
+    install.packages('ggplot2')
+    install.packages('igraph')
+
+## Demo data (GSE75330_Oligodendrocyte): 
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage6_original.png?raw=true" width="420">
 
-### Our result (GSE75330_Oligodendrocyte): 
+## Our result (GSE75330_Oligodendrocyte): 
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage6.png?raw=true" width="420">
 
-### Minimum Spanning Tree (MST) (GSE75330_Oligodendrocyte): 
+## Minimum Spanning Tree (MST) (GSE75330_Oligodendrocyte): 
 
 Distance Calculation:
 
@@ -23,7 +29,7 @@ Result:
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage6_MST.png?raw=true" width="420">
 
 
-### Code:
+## Code:
      
     #install.packages('MASS')
     #install.packages('ggplot2')
