@@ -18,34 +18,42 @@ Cell types of the input data should be covered by the reference data (the origin
     library(Seurat)
     load('pbmc.RData')
     source('scRef.R')
-     
+
+    # Step 1. get the tSNE plot vector of reference single-cell data
     ref_vec=pbmc@dr$tsne@cell.embeddings
+
+    # Step 2. get the expression matrix of reference single-cell data
     COL=c()
     i=1
     while(i <=length(pbmc@ident)){
         this_col=which(colnames(pbmc@raw.data)==names(pbmc@ident)[i])
         COL=c(COL,this_col)
         i=i+1
-        } 
-	
-    ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
+        }
     exp_ref_mat=as.matrix(pbmc@raw.data)[,COL]
+
+    # Step 3. get the cell labels of reference single-cell data
+    ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
+ 
+    # Step 4. generate the local reference of reference single-cell data
+    LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )   
+   
+    # Step 5. get the expression matrix of analyzed single-cell data
     exp_sc_mat=exp_ref_mat[,which(ref_tag[,2]=='5')]        
-    
-    # Generate local reference of high-quality data
-    LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )    
-    
-    # Semi-supervised annotation
+      
+    # Step 6. get the cell labels of analyzed single-cell data
     sc_tag=SCREF(exp_sc_mat, LocalRef)$tag2
     
-    # tSNE projection
+    # Step 7. conduct tSNE aligment
+
     out =.vec_projection(exp_sc_mat, sc_tag, exp_ref_mat, ref_tag, ref_vec, 
             method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
             random_seed=123, CPU=4, print_step=10)
     
+    # Step 8. plot the result
+
     XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
     YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
-
     plot(ref_vec,xlim=XLIM,ylim=YLIM,pch=16,col='grey70')
     par(new=T)
     plot(out$vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
