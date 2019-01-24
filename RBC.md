@@ -1,8 +1,178 @@
 # Reference Based Classification (RBC)
 
-
 Single-cell and reference expression matrix must be tab-delimited with header and row names.
 
 For reference expression matrix, we recommend using TPM, FPKM, RPKM, RPK, or UMI matrix. 
 
-For single-cell expression matrix, we recommend using UMI matrix.
+For single-cell expression matrix, we recommend using UMI matrix.\
+
+
+Single-round classification
+
+### Code:
+
+    #install.packages('pcaPP')    
+    source('scRef.R')
+    
+    # Load data
+    exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
+    exp_ref_mat=read.table('Reference_expression.txt',header=T,row.names=1,sep='\t')
+    
+    # Kendall
+    out=.get_cor(exp_sc_mat, exp_ref_mat, method='kendall',CPU=4, print_step=10)
+    tag=.get_tag_max(out)
+    write.table(tag,file='Kendall.txt',quote=F,row.names=F,col.names=T,sep='\t')
+    
+    # Spearman
+    out=.get_cor(exp_sc_mat, exp_ref_mat, method='spearman',CPU=4, print_step=10)
+    tag=.get_tag_max(out)
+    write.table(tag,file='Spearman.txt',quote=F,row.names=F,col.names=T,sep='\t')
+
+    # Multinomial
+    out=.get_log_p_sc_given_ref(exp_sc_mat, exp_ref_mat, CPU=4, print_step=10)
+    tag=.get_tag_max(out)
+    write.table(tag,file='Multinomial.txt',quote=F,row.names=F,col.names=T,sep='\t')
+
+    # Pearson
+    out=.get_cor(exp_sc_mat, exp_ref_mat, method='pearson',CPU=4, print_step=10)
+    tag=.get_tag_max(out)
+    write.table(tag,file='Pearson.txt',quote=F,row.names=F,col.names=T,sep='\t')
+
+# 2. scRef two-round classification (RBC)
+
+   Users can directly use "SCREF" funtion to do semi-supervised (two-round) annotation.
+   
+### Code:
+
+    #install.packages('pcaPP') 
+    source('scRef.R')
+    
+    # Load data
+    exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
+    exp_ref_mat=read.table('Reference_expression.txt',header=T,row.names=1,sep='\t')
+   
+    # SCREF annotation
+    tag=SCREF(exp_sc_mat, exp_ref_mat, CPU=4, print_step=10)$tag2
+    
+    # Output results
+    write.table(tag,file='Semi.txt',quote=F,row.names=F,col.names=T,sep='\t')
+    
+### OR:
+    
+    source('scRef.R')
+    
+    # Load data
+    exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
+    exp_ref_mat=read.table('Reference_expression.txt',header=T,row.names=1,sep='\t')
+   
+    # First-round annotation - Kendall
+    out=.get_cor(exp_sc_mat, exp_ref_mat, method='kendall',CPU=4, print_step=10)
+    tag=.get_tag_max(out)  
+    
+    # Build local reference
+    LocalRef=.generate_ref(exp_sc_mat, tag, min_cell=10)  
+    
+    # Second-round annotation - Multinomial
+    out=.get_log_p_sc_given_ref(exp_sc_mat, LocalRef, CPU=4, print_step=10)
+    tag=.get_tag_max(out)
+    
+    # Output results
+    write.table(tag,file='Semi.txt',quote=F,row.names=F,col.names=T,sep='\t')
+
+# 3. Compare the results of clustering method and scRef 
+
+### Step 1.
+
+Use “Seurat” package in R to do the tSNE:
+
+    pbmc = RunTSNE(object = pbmc, dims.use = 1:150, do.fast = TRUE, dim.embed = 2)
+    pbmc_3 = RunTSNE(object = pbmc, dims.use = 1:150, do.fast = TRUE, dim.embed = 3)
+
+### Step 2.
+
+Use the tSNE vectors to do hierarchical (or kmeans clustering by using “kmeans” in R) clustering. Users can choose a proper “k” according to the tSNE plot: 
+
+    TSNE_VEC=pbmc_3@dr$tsne@cell.embeddings
+    D=dist(TSNE_VEC)
+    H=hclust(D)
+    C=cutree(H, k=8) 
+    pbmc@meta.data$C=C
+    TSNEPlot(object = pbmc, do.label=T, group.by ='C')
+
+### Step 3.
+
+Compare the clusters given by hierarchical clustering and the annotation given by scRef. Users can choose a threshold for the “max_over” to get final result (we suggest using a value around 0.8). Users should be careful about the annotation result when there are multiple hits, because the multiple hits might be caused by unknown cell types. 
+
+    source(“scRef.R”)
+    TAG1=cbind(rownames(TSNE_VEC),C)
+    TAG2=read.table('Zeisel_semi.txt', header=T, sep='\t')
+    OUT= .compare_two_tag(TAG1, TAG2)
+    write.table(OUT, 'COMPARE.txt', sep='\t', quote=F, col.names=T, row.names=F)
+ 
+### Format of “OUT” (output of “.compare_two_tag”):
+
+    Column 1: Max(Column3, Column5)
+    Column 2: a cluster label of TAG1
+    Column 3: number of overlapped cells divided by number of cells with TAG1’s label 
+    Column 4: a cluster label of TAG2
+    Column 5: number of overlapped cells divided by number of cells with TAG2’s label 
+    
+
+# 4. scRef & Seurat
+
+### Original labels for human Peripheral Blood Mononuclear Cells (PBMC) 
+
+Source: https://satijalab.org/seurat/pbmc3k_tutorial.html
+
+<a href='https://github.com/jumphone/scRef'>
+<img src="/source/Usage4_Original.png" width="520">
+</a>
+
+### scRef labels (Reference: HumanTissue_Bulk_GtexV7, [Download](/Reference/HumanTissue_Bulk_GtexV7/)) 
+
+<a href='https://github.com/jumphone/scRef'>
+<img src="/source/Usage4_scRef.png" width="570">
+</a>
+
+### scRef labels (Reference: HumanBrainDev_Bulk_AllenBrain, [Download](/Reference/HumanBrainDev_Bulk_AllenBrain/)) 
+
+Please note that this brain reference may not be suitable for PBMC. 
+
+Smaller number indicates earlier development stage.
+
+<a href='https://github.com/jumphone/scRef'>
+<img src="/source/Usage4_scRef_dev.png" width="450">
+</a>
+
+### Code:
+
+    library(Seurat)
+    load('pbmc.RData')
+    source('scRef.R')
+    
+    # To get Seurat object "pbmc", please follow the instruction of Seurat:
+    # https://satijalab.org/seurat/pbmc3k_tutorial.html 
+        
+    COL=c()
+    i=1
+    while(i <=length(pbmc@ident)){
+        this_col=which(colnames(pbmc@raw.data)==names(pbmc@ident)[i])
+        COL=c(COL,this_col)
+	    i=i+1
+        }      
+    exp_sc_mat=as.matrix(pbmc@raw.data)[,COL]
+    
+    #############GTEX############
+    exp_ref_mat=read.table('GTEx_v7_median_tpm_human.txt',header=T,row.names=1,sep='\t',check.name=F)    
+    tag=SCREF(exp_sc_mat, exp_ref_mat)$tag2
+    pbmc@meta.data$scref=tag[,2]
+    TSNEPlot(object = pbmc, do.label=T, label.size=2.2, group.by ='scref')
+    
+    ##############DEV#################
+    exp_ref_mat=read.table('exp_ref_mat_human_brain_dev',header=T,row.names=1,sep='\t',check.name=F)
+    tag=SCREF(exp_sc_mat, exp_ref_mat)$tag2
+    pbmc@meta.data$scref=tag[,2]
+    COLOR=heat.colors(n=length(table(pbmc@meta.data$scref))+2)
+    TSNEPlot(object = pbmc, colors.use=COLOR, group.by ='scref')
+    
+    ##################################      
