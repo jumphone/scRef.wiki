@@ -4,7 +4,10 @@ Single-cell and reference expression matrix must be tab-delimited with header an
 
 For reference expression matrix, we recommend using TPM, FPKM, RPKM, RPK, or UMI matrix. 
 
-For single-cell expression matrix, we recommend using UMI matrix.\
+For single-cell expression matrix, we recommend using UMI matrix.
+
+Please install "pcaPP" package:
+    install.packages"pcaPP"
 
 
 # Single-round classification
