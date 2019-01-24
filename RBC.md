@@ -140,7 +140,7 @@ Smaller number indicates earlier development stage.
     
     ##################################      
 
-# 4. Compare the results of clustering method and scRef 
+# 4. scRef & unsupervised clustering 
 
 ### Step 1.
 
