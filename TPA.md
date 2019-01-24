@@ -6,7 +6,7 @@ Users can use this function to align cells to any given dimension reduction plot
 
 Cell types of the input data should be covered by the reference data (the original data of the dimension reduction plot).
 
-## Workflow: 
+## Workflow Process Map: 
 
 <img src="https://github.com/jumphone/scRef/blob/master/source/Usage5.png?raw=true" width="420">
 
