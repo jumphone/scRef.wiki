@@ -4,7 +4,7 @@ A reference-based toolkit for single-cell analysis
 
 # Table of content
 
-* [Citation](#Citation)
+* [Citation](https://github.com/jumphone/scRef/wiki/Intro)
 * [Download](#Download)
 * [Requirement](#Requirement)
 * [Input format](#Input-format)
