@@ -17,8 +17,8 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
     * [RBC: two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification)
     * [RBC: scRef & Seurat](https://github.com/jumphone/scRef/wiki/RBC#3-scref--seurat)
     * [RBC: scRef & unsupervised clustering](https://github.com/jumphone/scRef/wiki/RBC#4-scref--unsupervised-clustering)
-    * [TPA: tSNE plot alignment](#5-scRef-tSNE-plot-alignment-TPA)
-    * [TDE: trajectory detection](#6-scRef-trajectory-detection-TDE)
+    * [TPA: tSNE plot alignment](https://github.com/jumphone/scRef/wiki/TPA#tsne-plot-alignment-tpa)
+    * [TDE: trajectory detection](https://github.com/jumphone/scRef/wiki/TDE#trajectory-detection-tde)
 * [License](#license)
 
 
