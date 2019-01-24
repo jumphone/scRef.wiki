@@ -105,9 +105,7 @@ Please note that this brain reference may not be suitable for PBMC.
 
 Smaller number indicates earlier development stage.
 
-<a href='https://github.com/jumphone/scRef'>
-<img src="/source/Usage4_scRef_dev.png" width="450">
-</a>
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_scRef_dev.png?raw=true" width="450">
 
 ### Code:
 
