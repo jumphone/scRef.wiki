@@ -1,1 +1,51 @@
-aa
+Visualize scRNA-seq data of different batches in a single dimension reduction (e.g. tSNE) plot .
+
+Users can use this function to align cells to any given dimension reduction plot (e.g. tSNE plot, PCA plot, and UMAP plot, etc.)
+
+Cell types of the input data should be covered by the reference data (the original data of the dimension reduction plot).
+
+### Workflow: 
+
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage5.png?raw=true" width="420">
+
+### Result:
+
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage5_TsneProjection.png?raw=true" width="420">
+
+
+### Code:
+
+    library(Seurat)
+    load('pbmc.RData')
+    source('scRef.R')
+     
+    ref_vec=pbmc@dr$tsne@cell.embeddings
+    COL=c()
+    i=1
+    while(i <=length(pbmc@ident)){
+        this_col=which(colnames(pbmc@raw.data)==names(pbmc@ident)[i])
+        COL=c(COL,this_col)
+        i=i+1
+        } 
+	
+    ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
+    exp_ref_mat=as.matrix(pbmc@raw.data)[,COL]
+    exp_sc_mat=exp_ref_mat[,which(ref_tag[,2]=='5')]        
+    
+    # Generate local reference of high-quality data
+    LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )    
+    
+    # Semi-supervised annotation
+    sc_tag=SCREF(exp_sc_mat, LocalRef)$tag2
+    
+    # tSNE projection
+    out =.vec_projection(exp_sc_mat, sc_tag, exp_ref_mat, ref_tag, ref_vec, 
+            method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
+            random_seed=123, CPU=4, print_step=10)
+    
+    XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
+    YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
+
+    plot(ref_vec,xlim=XLIM,ylim=YLIM,pch=16,col='grey70')
+    par(new=T)
+    plot(out$vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
