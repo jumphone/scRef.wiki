@@ -1,1 +1,57 @@
-aaa
+# Trajectory DEtection (TDE)
+
+Drawing trajectory based on the results of scRef
+
+Note: the input should have at least three cell types
+
+### Demo data (GSE75330_Oligodendrocyte): 
+
+<img src="https://github.com/jumphone/scRef/blob/master/source//Usage6_original.png?raw=true" width="420">
+
+### Our result (GSE75330_Oligodendrocyte): 
+
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage6.png?raw=true" width="420">
+
+### Minimum Spanning Tree (MST) (GSE75330_Oligodendrocyte): 
+
+Distance Calculation:
+
+<a href='https://github.com/jumphone/scRef'>
+<img src="/source/Usage6_distance.png" width="240">
+</a>
+
+Result:
+
+<a href='https://github.com/jumphone/scRef'>
+<img src="/source/Usage6_MST.png" width="420">
+</a>
+
+### Code:
+     
+    #install.packages('MASS')
+    #install.packages('ggplot2')
+    
+    library(Seurat)
+    source('scRef.R')
+    
+    pbmc=readRDS('GSE75330.RDS')
+    exp_ref_mat=read.table('GSE75330_mouse_combined_reference.txt',header=T,row.names=1,sep='\t')
+    
+    # Reference-based annotation - multinomial
+    out=.get_log_p_sc_given_ref(pbmc@raw.data, exp_ref_mat)
+    
+    # Construct trajectory
+    result=.trajectory(out, plot_type='polygon', plot_size=1.7, label_dist=1.2, label_size=10, random_ratio=0.03)
+
+    png(filename = "TraOPC.png",width = 1024, height = 1024)
+    result$ggplot
+    dev.off()
+    
+    # MST:
+    #install.packages('igraph')
+    library(igraph)
+    
+    MST=.generate_mst(result$mat)
+    pdf('MST.pdf')
+    plot(MST)
+    dev.off()
