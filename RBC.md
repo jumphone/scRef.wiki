@@ -90,14 +90,14 @@ Please install "pcaPP" package to run fast kendall:
 Source: https://satijalab.org/seurat/pbmc3k_tutorial.html
 
 
-<img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_scRef.png?raw=true" width="520">
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_Original.png?raw=true" width="520">
 
 
 ### scRef labels (Reference: HumanTissue_Bulk_GtexV7, [Download](/Reference/HumanTissue_Bulk_GtexV7/)) 
 
-<a href='https://github.com/jumphone/scRef'>
-<img src="/source/Usage4_scRef.png" width="570">
-</a>
+
+<img src="https://github.com/jumphone/scRef/blob/master/source/Usage4_scRef.png?raw=true" width="570">
+
 
 ### scRef labels (Reference: HumanBrainDev_Bulk_AllenBrain, [Download](/Reference/HumanBrainDev_Bulk_AllenBrain/)) 
 
