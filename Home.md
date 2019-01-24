@@ -4,10 +4,10 @@ A reference-based toolkit for single-cell analysis
 
 # Table of content
 
-* [Citation](https://github.com/jumphone/scRef/wiki/Intro)
-* [Download](#Download)
-* [Requirement](#Requirement)
-* [Input format](#Input-format)
+* [Citation](https://github.com/jumphone/scRef/wiki/Intro#citation)
+* [Download](https://github.com/jumphone/scRef/wiki/Intro#citation#download)
+* [Requirement](https://github.com/jumphone/scRef/wiki/Intro#citationrequirement)
+* [Input format](https://github.com/jumphone/scRef/wiki/Intro#citation#input-format)
 * [Usage](#Usage)
     * [1. Single-round classification](#1-single-round-classification)
     * [2. scRef-two-round classification (RBC)](#2-SCREF-two-round-classification-RBC)
