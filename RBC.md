@@ -38,9 +38,9 @@ For single-cell expression matrix, we recommend using UMI matrix.\
     tag=.get_tag_max(out)
     write.table(tag,file='Pearson.txt',quote=F,row.names=F,col.names=T,sep='\t')
 
-# 2. scRef two-round classification (RBC)
+# 2. Two-round classification
 
-   Users can directly use "SCREF" funtion to do semi-supervised (two-round) annotation.
+   Users can directly use "SCREF" funtion to do two-round annotation.
    
 ### Code:
 
