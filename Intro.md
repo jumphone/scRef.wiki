@@ -19,7 +19,7 @@ A web resource of references. <a href='https://github.com/jumphone/scRef/tree/ma
     * [4. scRef & Seurat](#4-scRef--Seurat)
     * [5. scRef-tSNE plot alignment (TPA)](#5-scRef-tSNE-plot-alignment-TPA)
     * [6. scRef-trajectory detection (TDE)](#6-scRef-trajectory-detection-TDE)
-* [License](#License)
+* [License](#license)
 
 
 # Citation
