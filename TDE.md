@@ -1,6 +1,6 @@
 # Trajectory DEtection (TDE)
 
-Drawing trajectory based on the results of scRef
+Detect trajectory based on the result of scRef.
 
 Note: the input should have at least three cell types
 
