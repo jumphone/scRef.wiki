@@ -19,10 +19,10 @@ Cell types of the input data should be covered by the reference data (the origin
     load('pbmc.RData')
     source('scRef.R')
 
-## Step 1. Get the tSNE plot vector of reference single-cell data
+## Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@dr$tsne@cell.embeddings
 
-## Step 2. Get the expression matrix of reference single-cell data
+## Step 2. Get the expression matrix of high-quality single-cell data
     COL=c()
     i=1
     while(i <=length(pbmc@ident)){
@@ -32,10 +32,10 @@ Cell types of the input data should be covered by the reference data (the origin
         }
     exp_ref_mat=as.matrix(pbmc@raw.data)[,COL]
 
-## Step 3. Get the cell labels of reference single-cell data
+## Step 3. Get the cell labels of high-quality single-cell data
     ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
  
-## Step 4. Generate the local reference of reference single-cell data
+## Step 4. Generate the local reference of high-quality single-cell data
     LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )   
    
 ## Step 5. Generate the expression matrix of simulated low-quality single-cell data
