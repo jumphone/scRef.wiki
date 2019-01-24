@@ -1,6 +1,4 @@
-# scRef
-
-A reference-based toolkit for single-cell analysis
+![SCREF](https://github.com/jumphone/scRef/blob/master/source/MainLogo.png?raw=true)
 
 # dbRef
 
