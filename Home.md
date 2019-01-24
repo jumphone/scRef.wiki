@@ -53,9 +53,9 @@ For single-cell expression matrix, we recommend using UMI matrix.
 
 # Usage
 
-    *[Reference Based Classification (RBC)](https://github.com/jumphone/scRef/wiki/RBC)
-    *[TSNE Plot Alignment (TPA)](https://github.com/jumphone/scRef/wiki/TPA)
-    *[Trajectory DEtection (TDE)](https://github.com/jumphone/scRef/wiki/TDE)
+* [Reference Based Classification (RBC)](https://github.com/jumphone/scRef/wiki/RBC)
+* [TSNE Plot Alignment (TPA)](https://github.com/jumphone/scRef/wiki/TPA)
+* [Trajectory DEtection (TDE)](https://github.com/jumphone/scRef/wiki/TDE)
 
 # License
 
