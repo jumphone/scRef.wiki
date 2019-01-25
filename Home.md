@@ -1,4 +1,4 @@
-![SCREF](https://github.com/jumphone/scRef/blob/master/source/MainLogo.png?raw=true)
+<img src="https://github.com/jumphone/scRef/blob/master/source/MainLogo.png?raw=true" width="280">
 
 # dbRef
 
