@@ -196,6 +196,6 @@ If you are using aggregated single-cell data as reference, please check the numb
 or you can trim the number of expressed genes of all columns to a specific number:
 
     source('scRef.R')
-    exp_ref_mat=.trim_pos(exp_ref_mat, 12000) 
+    exp_ref_mat=.trim_pos(exp_ref_mat, min(NUMBER)) 
 
 
