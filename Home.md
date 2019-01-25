@@ -1,4 +1,4 @@
-<img src="https://github.com/jumphone/scRef/blob/master/source/MainLogo.png?raw=true" width="400">
+<img src="https://github.com/jumphone/scRef/blob/master/source/NewLogo.png?raw=true" width="400">
 
 # dbRef
 
