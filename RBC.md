@@ -202,6 +202,7 @@ or combine two steps:
 
     source('scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
+    summary(NUMBER)
     CUTOFF=15000
     exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
     NEW_NUMBER=.check_pos(exp_ref_mat)
