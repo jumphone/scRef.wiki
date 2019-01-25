@@ -10,7 +10,7 @@ Please install "pcaPP" package to run fast kendall:
 
     install.packages"pcaPP"
 
-If you use single-cell data as reference, please check the number of expressed genes of each cell type and remove cell types with small number.
+If you are using single-cell data as reference, please check the number of expressed genes of each cell type and remove cell types with small number.
     
     source('scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
