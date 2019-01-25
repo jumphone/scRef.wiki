@@ -186,7 +186,7 @@ Compare the clusters given by hierarchical clustering and the annotation given b
     
 # 5. Using aggregated single-cell data as reference
 
-If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference) and we recommend removing column with small number of expressed genes:
+If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference) and we recommend removing columns with small number of expressed genes:
     
     source('scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
