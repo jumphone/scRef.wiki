@@ -193,7 +193,7 @@ If you are using aggregated single-cell data as reference, please check the numb
     CUTOFF=15000
     exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
 
-or you can trim the number of expressed genes of all columns to a specific number:
+or you can trim the number of expressed genes (only keep top genes) of all columns to a specific number:
 
     source('scRef.R')
     exp_ref_mat=.trim_pos(exp_ref_mat, min(NUMBER)) 
