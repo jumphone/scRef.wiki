@@ -41,7 +41,7 @@ Cell types of the input data should be covered by the reference data (the origin
 ### Step 4. Generate the local reference of high-quality single-cell data
     LocalRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )   
    
-### Step 5. Get low-quality single-cell data (here, we hypothetically assume cluster5 cells as low-quality cells)
+### Step 5. Get low-quality single-cell data (Here, we hypothetically assume cluster5 cells as low-quality cells)
     exp_sc_mat=exp_ref_mat[,which(ref_tag[,2]=='5')]        
       
 ### Step 6. Get the cell labels of simulated low-quality single-cell data
