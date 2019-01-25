@@ -10,6 +10,12 @@ Please install "pcaPP" package to run fast kendall:
 
     install.packages"pcaPP"
 
+If you use single-cell data as reference, please check the number of expressed genes of each cell type and remove cell types with small number.
+    
+    source('scRef.R')
+    NUMBER=.check_pos(exp_ref_mat)
+
+
 # Usage:
 * [1. Single-round classification](https://github.com/jumphone/scRef/wiki/RBC#reference-based-classification-rbc)
 * [2. Two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification)
