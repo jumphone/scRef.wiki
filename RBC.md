@@ -184,7 +184,7 @@ Compare the clusters given by hierarchical clustering and the annotation given b
     Column 4: a cluster label of TAG2
     Column 5: number of overlapped cells divided by number of cells with TAG2’s label 
     
-# 5. Using single-cell data as reference
+# 5. Using aggregated single-cell data as reference
 
 If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference) and we recommend removing column with small number of expressed genes:
     
