@@ -198,12 +198,3 @@ or you can trim the number of expressed genes (keep top genes) of all columns to
     source('scRef.R')
     exp_ref_mat=.trim_pos(exp_ref_mat, 12000) 
 
-or combine two steps:
-
-    source('scRef.R')
-    NUMBER=.check_pos(exp_ref_mat)
-    summary(NUMBER)
-    CUTOFF=15000
-    exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
-    NEW_NUMBER=.check_pos(exp_ref_mat)
-    exp_ref_mat=.trim_pos(exp_ref_mat, min(NEW_NUMBER))
