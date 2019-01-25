@@ -186,13 +186,16 @@ Compare the clusters given by hierarchical clustering and the annotation given b
     
 # 5. Using single-cell data as reference
 
-
-If you are using single-cell data as reference, please check the number of expressed genes of each column and we recommend removing column with small number:
+If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference) and we recommend removing column with small number of expressed genes:
     
     source('scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
     CUTOFF=15000
     exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
 
-or you can trim all column to a specific number:
-   
+or you can trim the number of expressed genes of all columns to a specific number:
+
+    source('scRef.R')
+    exp_ref_mat=.trim_pos(exp_ref_mat, 12000) 
+
+
