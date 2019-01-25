@@ -1,8 +1,8 @@
 <img src="https://github.com/jumphone/scRef/blob/master/source/NewLogo.png?raw=true" width="400">
 
-# dbRef
+* A reference-based toolkit for single-cell analysis
 
-A web resource of references. <a href='https://github.com/jumphone/scRef/tree/master/Reference'>Visit dbRef</a>
+* A web resource of references. <a href='https://github.com/jumphone/scRef/tree/master/Reference'>Visit dbRef</a>
 
 # Table of content
 
