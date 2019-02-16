@@ -77,6 +77,7 @@ Please install "pcaPP" package to run fast-kendall:
    
     # First-round annotation - Kendall
     out=.get_cor(exp_sc_mat, exp_ref_mat, method='kendall',CPU=4, print_step=10)
+    out[which(is.na(out))]=0
     tag=.get_tag_max(out)  
     
     # Build local reference
