@@ -189,7 +189,7 @@ Compare the clusters given by hierarchical clustering and the annotation given b
 
 Download single-cell references: [link](https://github.com/jumphone/scRef/tree/master/Reference)
 
-If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference) and you can remove some columns with less expressed genes than a given cutoff:
+If you are using aggregated single-cell data as reference, please check the number of expressed genes of each column (reference), and you can remove some columns with less expressed genes than a given cutoff:
     
     source('scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
