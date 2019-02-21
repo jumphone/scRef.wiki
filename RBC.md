@@ -184,3 +184,18 @@ Compare the clusters given by hierarchical clustering and the annotation given b
     Column 4: a cluster label of TAG2
     Column 5: number of overlapped cells divided by number of cells with TAG2’s label 
  
+# Utilities
+
+You can use scRef to check the number of expressed genes of each column (reference), and you can remove some columns with less expressed genes than a given cutoff:
+    
+    source('scRef.R')
+    NUMBER=.check_pos(exp_ref_mat)
+    CUTOFF=15000
+    exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
+
+You can trim the number of expressed genes (keep top genes) of all columns to a specific number:
+
+    source('scRef.R')
+    exp_ref_mat=.trim_pos(exp_ref_mat, 12000) 
+
+
