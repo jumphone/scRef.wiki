@@ -1,5 +1,7 @@
 # Reference Based Classification (RBC)
 
+<img src="https://github.com/jumphone/scRef/raw/master/source/Input_format.png" width="380">
+
 Single-cell and reference expression matrix must have header (cell) and row names (gene).
 
 For reference expression matrix, we recommend using TPM, FPKM, RPKM, RPK, UMI (which can be used to compare the expression levels of different genes) matrix. 
