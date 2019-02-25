@@ -1,6 +1,6 @@
 # Reference Based Classification (RBC)
 
-<img src="https://github.com/jumphone/scRef/raw/master/source/Input_format.png" width="380">
+<img src="https://github.com/jumphone/scRef/raw/master/source/Input_format.png" width="500">
 
 Single-cell and reference expression matrix must have header (cell) and row names (gene).
 
