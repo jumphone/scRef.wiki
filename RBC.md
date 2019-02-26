@@ -1,9 +1,5 @@
 # Reference Based Classification (RBC)
 
-Download scRef:
-
-    curl https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R > scRef.R
-
 <img src="https://github.com/jumphone/scRef/raw/master/source/Input_format.png" width="500">
 
 Single-cell and reference expression matrix must have header (cell) and row names (gene).
@@ -15,7 +11,8 @@ For single-cell expression matrix, we recommend using UMI (or TPM, FPKM, RPKM, R
 Please install "pcaPP" package to run fast-kendall:
 
     install.packages"pcaPP"
-    
+    system('curl https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R > scRef.R')
+
 # Usage:
 * [1. Single-round classification](https://github.com/jumphone/scRef/wiki/RBC#reference-based-classification-rbc)
 * [2. Two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification)
