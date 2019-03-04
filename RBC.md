@@ -11,7 +11,7 @@ For single-cell expression matrix, we recommend using UMI (or TPM, FPKM, RPKM, R
 Please install "pcaPP" package to run fast-kendall:
 
     install.packages"pcaPP"
-    system('curl https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R > scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
 
 # Usage:
 * [1. Single-round classification](https://github.com/jumphone/scRef/wiki/RBC#reference-based-classification-rbc)
