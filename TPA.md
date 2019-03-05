@@ -20,7 +20,8 @@ Cell types of the input data should be covered by the reference data (the origin
     library(Seurat)
     load('pbmc.RData') 
     # To get pbmc data, see https://satijalab.org/seurat/pbmc3k_tutorial.html
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@dr$tsne@cell.embeddings
