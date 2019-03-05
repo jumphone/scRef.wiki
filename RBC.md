@@ -24,7 +24,8 @@ Please install "pcaPP" package to run fast-kendall:
 ### Code:
 
     #install.packages('pcaPP')    
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     
     # Load data
     exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
@@ -57,7 +58,8 @@ Please install "pcaPP" package to run fast-kendall:
 ### Code:
 
     #install.packages('pcaPP') 
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     
     # Load data
     exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
@@ -71,7 +73,8 @@ Please install "pcaPP" package to run fast-kendall:
     
 ### OR:
     
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     
     # Load data
     exp_sc_mat=read.table('Zeisel_exp_sc_mat.txt',header=T,row.names=1,sep='\t')
@@ -120,7 +123,8 @@ Smaller number indicates earlier development stage.
 
     library(Seurat)
     load('pbmc.RData')
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     
     # To get Seurat object "pbmc", please follow the instruction of Seurat:
     # https://satijalab.org/seurat/pbmc3k_tutorial.html 
@@ -173,7 +177,8 @@ Use the tSNE vectors to do hierarchical (or kmeans clustering by using “kmeans
 
 Compare the clusters given by hierarchical clustering and the annotation given by scRef. Users can choose a threshold for the “max_over” to get final result (we suggest using a value around 0.8). Users should be careful about the annotation result when there are multiple hits, because the multiple hits might be caused by unknown cell types. 
 
-    source(“scRef.R”)
+    #source(“scRef.R”)
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     TAG1=cbind(rownames(TSNE_VEC),C)
     TAG2=read.table('Zeisel_semi.txt', header=T, sep='\t')
     OUT= .compare_two_tag(TAG1, TAG2)
@@ -191,14 +196,16 @@ Compare the clusters given by hierarchical clustering and the annotation given b
 
 You can use scRef to check the number of expressed genes of each column (reference), and you can remove some columns with less expressed genes than a given cutoff:
     
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     NUMBER=.check_pos(exp_ref_mat)
     CUTOFF=15000
     exp_ref_mat=exp_ref_mat[,which(NUMBER < CUTOFF)] 
 
 You can trim the number of expressed genes (keep top genes) of all columns to a specific number:
 
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     exp_ref_mat=.trim_pos(exp_ref_mat, 12000) 
 
 
