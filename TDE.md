@@ -35,7 +35,8 @@ Result:
     #install.packages('ggplot2')
     
     library(Seurat)
-    source('scRef.R')
+    #source('scRef.R')
+    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     
     pbmc=readRDS('GSE75330.RDS')
     exp_ref_mat=read.table('GSE75330_mouse_combined_reference.txt',header=T,row.names=1,sep='\t')
