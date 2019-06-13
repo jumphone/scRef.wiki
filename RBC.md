@@ -51,7 +51,7 @@ Please install "pcaPP" package to run fast-kendall:
     tag=.get_tag_max(out)
     write.table(tag,file='Pearson.txt',quote=F,row.names=F,col.names=T,sep='\t')
 
-# 2. Two-round classification
+# 2. Two-round classification (Recommended)
 
    Users can directly use "SCREF" funtion to do two-round annotation.
    
