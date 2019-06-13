@@ -12,7 +12,7 @@
 * [Input format](#input-format)
 * [Usage](#usage)
     * [RBC: single-round classification](https://github.com/jumphone/scRef/wiki/RBC#1-single-round-classification)
-    * [RBC: two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification)
+    * [RBC: two-round classification (recommended)](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification-recommended)
     * [RBC: scRef & Seurat](https://github.com/jumphone/scRef/wiki/RBC#3-scref--seurat)
     * [RBC: scRef & unsupervised clustering](https://github.com/jumphone/scRef/wiki/RBC#4-scref--unsupervised-clustering)
     * [TPA: tSNE plot alignment](https://github.com/jumphone/scRef/wiki/TPA#tsne-plot-alignment-tpa)
