@@ -15,7 +15,7 @@ Please install "pcaPP" package to run fast-kendall:
 
 # Usage:
 * [1. Single-round classification](https://github.com/jumphone/scRef/wiki/RBC#reference-based-classification-rbc)
-* [2. Two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification)
+* [2. Two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification-Recommended)
 * [3. scRef & Seurat](https://github.com/jumphone/scRef/wiki/RBC#3-scref--seurat)
 * [4. scRef & unsupervised clustering](https://github.com/jumphone/scRef/wiki/RBC#4-scref--unsupervised-clustering)
 
