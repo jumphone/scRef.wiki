@@ -15,7 +15,7 @@ Please install "pcaPP" package to run fast-kendall:
 
 # Usage:
 * [1. Single-round classification](https://github.com/jumphone/scRef/wiki/RBC#reference-based-classification-rbc)
-* [2. Two-round classification](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification-Recommended)
+* [2. Two-round classification (recommended)](https://github.com/jumphone/scRef/wiki/RBC#2-two-round-classification-recommended)
 * [3. scRef & Seurat](https://github.com/jumphone/scRef/wiki/RBC#3-scref--seurat)
 * [4. scRef & unsupervised clustering](https://github.com/jumphone/scRef/wiki/RBC#4-scref--unsupervised-clustering)
 
@@ -51,7 +51,7 @@ Please install "pcaPP" package to run fast-kendall:
     tag=.get_tag_max(out)
     write.table(tag,file='Pearson.txt',quote=F,row.names=F,col.names=T,sep='\t')
 
-# 2. Two-round classification (Recommended)
+# 2. Two-round classification (recommended)
 
    Users can directly use "SCREF" funtion to do two-round annotation.
    
