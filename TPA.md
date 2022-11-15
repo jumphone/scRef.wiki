@@ -34,7 +34,8 @@ Cell types of the input data should be covered by the reference data (the origin
     
     /home/toolkit/tools/R4.2.0/bin/R
     library(Seurat)
-
+    pbmc=readRDS("/home/student006/GC_ClinicalTrial/sctest_gastric/Final/Rename_sce_tSNE.rds")
+    pbmc_new=readRDS('/home/student006/GC_ClinicalTrial/sctest_gastric/raw/Represent_0622_result/pbmc_2C.rds')
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@reductions$tsne@cell.embeddings
