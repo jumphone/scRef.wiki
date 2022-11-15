@@ -24,28 +24,30 @@ Cell types of the input data should be covered by the reference data (the origin
     source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     #or
     source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
+    
+    #reference
+    pbmc
+    #celltype
+    IDENT=pbmc$celltype
+    #query
+    pbmc_new
+    
+
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@reductions$tsne@cell.embeddings
 
 ### Step 2. Get the expression matrix of high-quality single-cell data
-    COL=c()
-    i=1
-    while(i <=length(pbmc@ident)){
-        this_col=which(colnames(pbmc@raw.data)==names(pbmc@ident)[i])
-        COL=c(COL,this_col)
-        i=i+1
-        }
-    exp_ref_mat=as.matrix(pbmc@raw.data)[,COL]
+    exp_ref_mat=pbmc[['RNA']]@counts
 
 ### Step 3. Get the cell labels of high-quality single-cell data
-    ref_tag=cbind(names(pbmc@ident),as.character(pbmc@ident))    
+    ref_tag=cbind(colnames(pbmc),as.character(IDENT))    
  
 ### Step 4. Generate the local reference of high-quality single-cell data
     HQRef= .generate_ref(exp_ref_mat, ref_tag, min_cell = 10 )   
    
-### Step 5. Get low-quality single-cell data (Here, we hypothetically assume cluster5 cells as low-quality cells)
-    exp_sc_mat=exp_ref_mat[,which(ref_tag[,2]=='5')]        
+### Step 5. Get query data
+    exp_sc_mat=pbmc_new[['RNA']]@counts
       
 ### Step 6. Get the cell labels of low-quality single-cell data
     sc_tag=SCREF(exp_sc_mat, HQRef)$tag2
@@ -56,6 +58,8 @@ Cell types of the input data should be covered by the reference data (the origin
             method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
             random_seed=123, CPU=4, print_step=10)
     
+    new_vec=out$vec 
+
 ### Step 8. Plot the result
 
     XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
