@@ -66,7 +66,8 @@ Cell types of the input data should be covered by the reference data (the origin
             random_seed=123, CPU=30, print_step=100)
     
     saveRDS(out, file='out_projection.rds') new_vec=out$vec 
-
+    
+    new_vec=out$vec
    
 
 ### Step 8. Plot the result
