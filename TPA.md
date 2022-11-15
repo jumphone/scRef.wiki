@@ -22,6 +22,8 @@ Cell types of the input data should be covered by the reference data (the origin
     # To get pbmc data, see https://satijalab.org/seurat/pbmc3k_tutorial.html
     #source('scRef.R')
     source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
+    #or
+    source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
     ref_vec=pbmc@dr$tsne@cell.embeddings
