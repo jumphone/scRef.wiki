@@ -53,13 +53,19 @@ Cell types of the input data should be covered by the reference data (the origin
 ### Step 6. Get the cell labels of low-quality single-cell data
     sc_tag=SCREF(exp_sc_mat, HQRef, CPU=30, print_step=100)$tag2
     
+    # save predicted celltype of query data
+    saveRDS(sc_tag, file='sc_tag.rds')
+    
+    #pbmc_new$scref=sc_tag[,2]
+    #DimPlot(pbmc_new, group.by='scref',label=T,label.size=3)+NoLegend()
+ 
 ### Step 7. Conduct tSNE aligment
 
     out =.vec_projection(exp_sc_mat, sc_tag, exp_ref_mat, ref_tag, ref_vec, 
             method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
             random_seed=123, CPU=30, print_step=100)
     
-    new_vec=out$vec 
+    saveRDS(out, file='out_projection.rds') new_vec=out$vec 
 
    
 
