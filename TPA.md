@@ -26,7 +26,7 @@ Cell types of the input data should be covered by the reference data (the origin
     source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
-    ref_vec=pbmc@dr$tsne@cell.embeddings
+    ref_vec=pbmc@reductions$tsne@cell.embeddings
 
 ### Step 2. Get the expression matrix of high-quality single-cell data
     COL=c()
