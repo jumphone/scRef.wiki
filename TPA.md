@@ -51,7 +51,7 @@ Cell types of the input data should be covered by the reference data (the origin
     exp_sc_mat=pbmc_new[['RNA']]@counts
       
 ### Step 6. Get the cell labels of low-quality single-cell data
-    sc_tag=SCREF(exp_sc_mat, HQRef, CPU=1)$tag2
+    sc_tag=SCREF(exp_sc_mat, HQRef, CPU=4)$tag2
     
 ### Step 7. Conduct tSNE aligment
 
