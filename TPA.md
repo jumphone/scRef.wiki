@@ -17,13 +17,13 @@ Cell types of the input data should be covered by the reference data (the origin
 
 ## Code:
 
-    library(Seurat)
-    load('pbmc.RData') 
+    #library(Seurat)
+    #load('pbmc.RData') 
     # To get pbmc data, see https://satijalab.org/seurat/pbmc3k_tutorial.html
     #source('scRef.R')
-    source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
+    #source('https://raw.githubusercontent.com/jumphone/scRef/master/scRef.R')
     #or
-    source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
+    #source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
     
     
     
@@ -61,10 +61,12 @@ Cell types of the input data should be covered by the reference data (the origin
     
     new_vec=out$vec 
 
+   
+
 ### Step 8. Plot the result
 
     XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
     YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
     plot(ref_vec,xlim=XLIM,ylim=YLIM,pch=16,col='grey70')
     par(new=T)
-    plot(out$vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
+    plot(new_vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
