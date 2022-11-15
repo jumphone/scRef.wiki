@@ -32,6 +32,8 @@ Cell types of the input data should be covered by the reference data (the origin
     #query
     pbmc_new
     
+    /home/toolkit/tools/R4.2.0/bin/R
+    library(Seurat)
 
 
 ### Step 1. Get the tSNE plot vector of high-quality single-cell data
