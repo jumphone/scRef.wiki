@@ -72,8 +72,14 @@ Cell types of the input data should be covered by the reference data (the origin
 
 ### Step 8. Plot the result
 
+    pdf('tmp.pdf',width=7,height=7)
     XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
     YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
     plot(ref_vec,xlim=XLIM,ylim=YLIM,pch=16,col='grey70')
     par(new=T)
     plot(new_vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
+    
+    DimPlot(pbmc, group.by='celltype',label=T)+NoLegend()
+    dev.off()
+
+
