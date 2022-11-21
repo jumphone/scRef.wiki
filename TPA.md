@@ -105,5 +105,13 @@ Cell types of the input data should be covered by the reference data (the origin
             method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
             random_seed=123, CPU=30, print_step=100)
     
+    new_vec=out$vec
 
+    pdf('tmp.pdf',width=7,height=7)
+    XLIM=c(min(ref_vec[,1]-1),max(ref_vec[,1]+1))
+    YLIM=c(min(ref_vec[,2]-1),max(ref_vec[,2]+1))
+    plot(ref_vec,xlim=XLIM,ylim=YLIM,pch=16,col='grey70')
+    par(new=T)
+    plot(new_vec,xlim=XLIM,ylim=YLIM,pch=16,col='red')
+    dev.off()
 
