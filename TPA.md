@@ -83,3 +83,27 @@ Cell types of the input data should be covered by the reference data (the origin
     dev.off()
 
 
+
+
+
+  
+    /home/toolkit/tools/R4.2.0/bin/R
+    library(Seurat)
+    source('https://gitee.com/jumphone/scRef/raw/master/scRef.R')
+    pbmc=readRDS("/home/student006/GC_ClinicalTrial/sctest_gastric/Final/Rename_sce_tSNE.rds")
+    pbmc_new=readRDS('/home/student006/GC_ClinicalTrial/sctest_gastric/raw/Represent_0622_result/pbmc_2C.rds')
+
+    ref_vec=pbmc@reductions$tsne@cell.embeddings
+
+    exp_ref_mat=pbmc[['RNA']]@counts
+    exp_sc_mat=pbmc_new[['RNA']]@counts
+
+    ref_tag=cbind(colnames(pbmc),as.character(pbmc$celltype))
+    sc_tag=cbind(colnames(pbmc_new),as.character(pbmc_new$celltype))
+
+    out =.vec_projection(exp_sc_mat, sc_tag, exp_ref_mat, ref_tag, ref_vec, 
+            method='kendall', nearest_cell=3, alpha=0.5, random_size=30, 
+            random_seed=123, CPU=30, print_step=100)
+    
+
+
